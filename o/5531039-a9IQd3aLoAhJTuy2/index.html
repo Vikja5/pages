@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Квиз «Фундамент»: предварительный вариант</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF600A;--g:#363638;--s:#515152;--l:#797878;--m:#F8F9FA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 Montserrat,Segoe UI,Arial,sans-serif;color:var(--s);background:#fff}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--g);line-height:1.2;font-weight:800}
+h2{font-size:28px;margin-bottom:12px}
+h2:before{content:"";display:inline-block;width:14px;height:14px;background:var(--o);margin-right:12px}
+section{padding:44px 0}
+.btn{display:inline-block;background:var(--o);color:#fff;font-weight:800;text-decoration:none;padding:16px 30px;border-radius:4px;text-transform:uppercase;font-size:14px;box-shadow:0 8px 20px #ff600a55}
+.hero{background:var(--g);padding:0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:stretch;min-height:420px}
+.hero .t{padding:48px 0;align-self:center}
+.hero h1{color:#fff;font-size:42px}
+.hero h1 em{font-style:normal;color:var(--o);display:block}
+.hero p{color:#e4e4e4;margin:18px 0 28px;font-size:18px}
+.photo{position:relative;background:linear-gradient(#9fc3dd,#e9eef0 55%,#a98a63 55%,#7d6245);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);min-height:260px}
+.photo svg{position:absolute;inset:auto 0 0 0;width:100%;height:70%}
+.photo span{position:absolute;right:12px;top:12px;background:#0007;color:#fff;font-size:12px;padding:4px 10px}
+.stat{display:flex;gap:18px;align-items:center;margin-bottom:26px}
+.stat b{font-size:64px;line-height:1;color:var(--o);font-weight:800;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border-top:5px solid var(--o);box-shadow:0 6px 24px #0000001a;padding:24px}
+.card i{font-style:normal;display:block;font-size:40px;font-weight:800;color:var(--o);line-height:1;margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:10px}
+.gray{background:var(--m)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px;counter-reset:n}
+.step{background:#fff;padding:20px;font-weight:600;color:var(--g);counter-increment:n}
+.step:before{content:counter(n);display:flex;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.cta{background:var(--o);color:#fff}
+.cta .w{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center}
+.cta h2{color:#fff;font-size:34px}.cta h2:before{background:#fff}
+.cta .bonus{background:#fff;color:var(--g);padding:22px;border-radius:6px}
+.cta .btn{background:var(--g);box-shadow:none;margin-top:20px}
+@media(max-width:760px){
+.hero .w,.cta .w{grid-template-columns:1fr;gap:0}
+.hero .t{padding:30px 0}.hero h1{font-size:30px}
+.photo{clip-path:none;margin:0 -20px;order:-1;min-height:210px}
+section{padding:30px 0}.hero{padding:0}h2{font-size:22px}
+.stat{flex-direction:column;align-items:flex-start;gap:6px}.stat b{font-size:48px}
+.cta h2{font-size:26px}.cta .bonus{margin-top:22px}.btn{display:block;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<section class="hero"><div class="w">
+ <div class="t">
+  <h1>Сколько стоит <em>фундамент</em> для Вашего дома?</h1>
+  <p>Узнайте предварительную стоимость с учётом особенностей дома и участка</p>
+  <a class="btn" href="#quiz">Рассчитать за 1 минуту</a>
+ </div>
+ <div class="photo"><span>место для фото объекта</span>
+  <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <path d="M40 150 200 95l165 45-155 55z" fill="#b9b6b0"/>
+   <path d="M75 148 200 108l122 33-115 40z" fill="#8d6f4e"/>
+   <path d="M40 150v14l170 45v-14zM210 195v14l155-55v-14z" fill="#8f8c87"/>
+   <g stroke="#5a5a5c" stroke-width="2"><path d="M90 133V95M140 117V80M200 97V60M255 111V74M315 128V92"/></g>
+  </svg>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <h2>Каких рисков избегать при выборе подрядчика?</h2>
+ <div class="stat"><b>до 40%</b><p>Таким бывает разброс цен на фундамент для одного и того же дома. Экономия на старте часто приводит к одному из трёх сценариев:</p></div>
+ <div class="cards">
+  <div class="card"><i>01</i><h3>Экономия на скрытых работах и материалах</h3><p>Смету занижают за счёт того, что сложно проверить после бетонирования. Фундамент получается с пониженными характеристиками.</p></div>
+  <div class="card"><i>02</i><h3>Ловушка «цены за метр»</h3><p>Привлекательный ценник обычно включает только бетон и арматуру. На этапе договора смета вырастает на 30–40%.</p></div>
+  <div class="card"><i>03</i><h3>Названная вслепую «точная цена»</h3><p>Без привязки к участку и дому смету не рассчитать. Подрядчик закладывает лишнее или добирает бюджет допсоглашениями.</p></div>
+ </div>
+</div></section>
+
+<section class="gray"><div class="w">
+ <h2>Как это работает?</h2>
+ <div class="steps">
+  <div class="step">Ответьте на 5 вопросов</div>
+  <div class="step">Получите диапазон стоимости</div>
+  <div class="step">Узнайте рекомендации экспертов</div>
+  <div class="step">Получите PDF с инструкцией</div>
+ </div>
+</div></section>
+
+<section class="cta" id="quiz"><div class="w">
+ <div>
+  <h2>Рассчитайте свой фундамент</h2>
+  <p>Узнайте за 1 минуту реальный диапазон цен и список параметров, от которых зависит итоговая смета.</p>
+  <a class="btn" href="#quiz">Начать расчёт ↓</a>
+ </div>
+ <div class="bonus"><b style="color:var(--o)">БОНУС</b><p>Файл с инструкциями: как выбрать фундамент для разных типов домов и сложной геологии Ленобласти и Петербурга.</p></div>
+</div></section>
+
+</body>
+</html>
