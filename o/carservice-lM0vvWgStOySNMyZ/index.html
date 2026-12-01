@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CarService — ремонт корейских и японских автомобилей в Казани (демо)</title>
+<meta name="description" content="Ремонт и техобслуживание корейских и японских автомобилей в Казани. Запчасти на складе и под заказ, масла в розлив, доставка по городу.">
+<link rel="preload" href="fonts/Manrope-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Manrope-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Manrope;src:url(fonts/Manrope-Regular.ttf) format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:Manrope;src:url(fonts/Manrope-SemiBold.ttf) format("truetype");font-weight:600;font-display:block}
+@font-face{font-family:Manrope;src:url(fonts/Manrope-Bold.ttf) format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:Manrope;src:url(fonts/Manrope-ExtraBold.ttf) format("truetype");font-weight:800;font-display:block}
+@font-face{font-family:MFallback;src:local("Arial");size-adjust:102%}
+:root{
+  --ink:#121417;--ink2:#1c1f24;--line:#2b2f36;--paper:#f3f1ec;--paper2:#e8e5dd;
+  --text:#1a1c20;--mute:#5d626b;--mute-d:#a3a8b1;--amber:#ffb000;--amber-d:#e09a00;
+  --r:14px;--wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,MFallback,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-size:22px;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px/1 Manrope,MFallback,Arial,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s ease,background .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-amber{background:var(--amber);color:#111}
+.btn-amber:hover{background:#ffc233}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:40;background:rgba(18,20,23,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font-size:23px;font-weight:800;letter-spacing:-.03em}
+.logo span{font-size:12.5px;color:var(--mute-d);margin-top:5px;font-weight:600}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:15.5px;color:#d7dae0}
+.nav a:hover{color:#fff}
+.top-phone{display:flex;align-items:center;gap:14px;margin-left:auto}
+.top-phone a.tel{font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+.msg{display:flex;gap:8px}
+.msg button{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:#2a2e35;color:#fff}
+.msg button:hover{background:#3a3f48}
+.msg svg{width:20px;height:20px}
+
+/* первый экран */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero h1{font-size:clamp(36px,4.3vw,58px);max-width:14ch}
+.hero p.sub{font-size:19px;color:#c4c8cf;margin:22px 0 32px;max-width:50ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.rating{display:inline-flex;align-items:center;gap:16px;margin-top:36px;padding:14px 20px 14px 16px;border-radius:var(--r);background:var(--ink2);border:1px solid var(--line);text-decoration:none}
+.rating .num{font-size:34px;font-weight:800;line-height:1}
+.rating .stars{display:flex;gap:2px;color:var(--amber)}
+.rating .stars svg{width:16px;height:16px}
+.rating small{display:block;color:var(--mute-d);font-size:14px;margin-top:3px}
+.ya{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fc3f1d;color:#fff;font-weight:800;font-size:20px}
+.hero-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#000}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62),transparent 38%)}
+.hero-photo .cap{position:absolute;left:22px;right:22px;top:18px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hero-photo .cap strong{font-size:36px;font-weight:800;line-height:1;color:var(--amber)}
+.hero-photo .cap span{font-size:15px;color:#e3e5e9;max-width:24ch}
+.brandline{border-top:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;color:#7d838d;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.brandline .track{display:inline-flex;gap:44px;animation:run 48s linear infinite;padding-left:44px}
+@keyframes run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.brandline .track{animation:none}}
+
+/* секции */
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+
+/* подбор по марке */
+.pick{background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #cfcbc1;background:#fff;font:700 15.5px/1 Manrope,MFallback,Arial,sans-serif;color:var(--text);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick-card{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:#fff;border-radius:20px;padding:30px 32px;border:1px solid var(--paper2)}
+.pick-card h3{font-size:28px}
+.pick-card .models{margin:12px 0 0;color:var(--mute);font-size:16.5px}
+.pick-card .models b{color:var(--text);font-weight:700}
+
+/* услуги */
+.svc{background:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{border-radius:20px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.card .ph{height:230px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.card .bd{padding:26px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{margin:0;color:var(--mute)}
+.card .price{margin-top:auto;padding-top:16px;border-top:1px solid #dcd8cf;display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.card .price span:last-child{color:var(--mute);font-weight:600;text-align:right}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}
+.quote{font-size:21px;line-height:1.4;font-weight:700;color:var(--text)}
+.oil{background:var(--ink);color:#fff}
+.oil p{color:var(--mute-d)}
+.oil table{width:100%;border-collapse:collapse;font-size:16px}
+.oil td{padding:11px 0;border-bottom:1px solid var(--line)}
+.oil td:last-child{text-align:right;font-weight:800;white-space:nowrap;color:var(--amber)}
+.oil .note{font-size:14.5px;color:var(--mute-d);margin-top:8px}
+.deliv{background:var(--amber);color:#111}
+.deliv p{color:#3b2f10}
+.deliv .big{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.deliv .row{display:flex;gap:36px;flex-wrap:wrap;margin-top:auto}
+.deliv .row div span{display:block;font-weight:600;margin-top:6px}
+
+/* станции */
+.st{background:var(--paper)}
+.st-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch}
+.st-list{display:flex;flex-direction:column;gap:10px}
+.st-item{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;background:#fff;border:1.5px solid transparent;cursor:pointer;font:inherit;color:inherit}
+.st-item:hover{border-color:#cfcbc1}
+.st-item[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.st-item .pin{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--paper2);flex:none}
+.st-item[aria-pressed="true"] .pin{background:var(--amber)}
+.st-item .pin svg{width:20px;height:20px}
+.st-item b{display:block;font-size:17.5px}
+.st-item small{color:var(--mute);font-size:14.5px}
+.st-item .go{margin-left:auto;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;padding:9px 14px;border-radius:999px;background:var(--paper)}
+.st-item .go:hover{background:var(--amber)}
+.map{border-radius:20px;overflow:hidden;background:#d9d6ce url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='M0 40L40 0' stroke='%23cbc7bd' stroke-width='1'/></svg>");min-height:460px;position:relative}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .off{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-weight:600;text-align:center;padding:24px}
+
+/* заявка */
+.req{background:var(--ink);color:#fff}
+.req-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.req .lead{color:#b9bdc5}
+.contacts{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.contacts a.tel{font-size:30px;font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.contacts .more{color:var(--mute-d);font-size:15.5px}
+.form{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:32px}
+.f-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.f label,.f .lbl{font-size:14.5px;font-weight:700;color:#d6d9de}
+.f input,.f select,.f textarea{width:100%;min-height:52px;border-radius:12px;border:1.5px solid #3a3f48;background:#14161a;color:#fff;font:600 16.5px Manrope,MFallback,Arial,sans-serif;padding:0 16px}
+.f textarea{min-height:92px;padding:14px 16px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--amber)}
+.f .err{color:#ff8a7a;font-size:14px;display:none}
+.f.bad .err{display:block}.f.bad input{border-color:#ff8a7a}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid #3a3f48;background:transparent;color:#e6e8eb;font:700 14.5px/1 Manrope,MFallback,Arial,sans-serif;cursor:pointer}
+.tchip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#111}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute-d);margin:6px 0 22px}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--amber);flex:none}
+.done{display:none;padding:28px;border-radius:16px;background:#14161a;border:1px solid var(--amber)}
+.done h3{color:var(--amber);margin-bottom:8px}
+
+footer{background:#0d0e10;color:#8b9099;padding:36px 0 120px;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+/* панель на телефоне */
+.mbar{display:none}
+/* демо-метка */
+.wm{position:fixed;inset:0;pointer-events:none;z-index:60;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-22 210 130)' font-family='Arial' font-size='22' font-weight='700' fill='rgba(128,128,128,0.10)'>Демо · не для публикации</text></svg>")}
+.wm-tag{position:fixed;left:16px;bottom:16px;z-index:61;background:#fff;color:#111;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:70;background:#fff;color:#111;padding:14px 18px;border-radius:12px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.25s;max-width:calc(100% - 32px);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+@media (max-width:1020px){
+  .nav{display:none}
+  .hero .wrap,.st-grid,.req-grid{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:36px;padding-top:40px}
+  .c6,.c4,.c8{grid-column:span 12}
+  .req-grid{gap:36px}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  .top .wrap{height:62px;gap:12px}
+  .top-phone .msg{display:none}
+  .top-phone a.tel{font-size:16px}
+  .logo b{font-size:20px}
+  .logo span{font-size:11.5px}
+  .hero .cta .btn{flex:1 1 100%}
+  .hero-photo .cap strong{font-size:34px}
+  .rating{width:100%}
+  .pick-card{grid-template-columns:minmax(0,1fr);padding:24px}
+  .pick-card .btn{width:100%}
+  .card .ph{height:190px}
+  .card .bd{padding:22px}
+  .f-row{grid-template-columns:minmax(0,1fr)}
+  .form{padding:22px}
+  .st-item .go{padding:8px 11px}
+  .map{min-height:340px}
+  .deliv .big{font-size:44px}
+  .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,20,23,.96);border-top:1px solid var(--line)}
+  .mbar a,.mbar button{min-height:50px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 13px/1 Manrope,MFallback,Arial,sans-serif;text-decoration:none;color:#fff;background:#2a2e35;border:0;cursor:pointer}
+  .mbar .call{background:var(--amber);color:#111}
+  .mbar svg{width:20px;height:20px}
+  .wm-tag{top:70px;bottom:auto;left:auto;right:10px;font-size:11.5px;padding:6px 10px}
+  .toast{bottom:150px}
+}
+
+/* первый экран: машина на весь экран за текстом */
+.hero{min-height:720px}
+.hero .wrap{min-height:660px;align-items:center}
+.hero .wrap>div:first-child{position:relative;z-index:2}
+.hero-media{position:static}
+.hero-media .p1{position:absolute;top:0;bottom:0;right:0;left:30%;border-radius:0;aspect-ratio:auto;z-index:0}
+.hero-media .p1 img{object-position:60% 55%}
+.hero-media .p1::after{background:linear-gradient(90deg,rgba(18,20,23,1) 0%,rgba(18,20,23,.55) 22%,rgba(18,20,23,0) 45%),linear-gradient(0deg,rgba(18,20,23,.85),transparent 28%)}
+.brandline{position:relative;z-index:1;background:rgba(18,20,23,.85)}
+@media (max-width:1020px){
+  .hero{min-height:0}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-top:0;gap:0}
+  .hero-media{order:-1;margin:0 -24px}
+  .hero-media .p1{position:relative;inset:auto;left:auto;height:min(64vw,520px)}
+  .hero-media .p1 img{object-position:55% 60%}
+  .hero-media .p1::after{background:linear-gradient(0deg,rgba(18,20,23,1) 0%,rgba(18,20,23,.6) 22%,rgba(18,20,23,0) 50%)}
+  .hero .wrap>div:first-child{margin-top:-44px}
+}
+@media (max-width:700px){
+  .hero-media{margin:0 -18px}
+  .hero h1{font-size:33px;max-width:none}
+  .hero p.sub{font-size:16px;margin:14px 0 22px}
+  .hero .cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .hero .cta .btn{padding:0 10px;font-size:15px;min-height:50px}
+  .rating{width:auto;margin-top:22px;padding:10px 16px 10px 12px;gap:12px}
+  .rating .num{font-size:28px}
+  .ya{width:32px;height:32px;font-size:17px}
+  .hero .wrap{padding-bottom:36px}
+}
+@media (max-width:700px){
+  section{padding:52px 0}
+  .head{margin-bottom:22px;gap:12px}
+  .head .lead{font-size:16px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:18px;margin:0 -18px;padding:2px 18px 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;scroll-snap-align:start;min-height:44px}
+  .pick-card{margin-top:14px}
+  .pick-card h3{font-size:24px}
+  .grid{gap:14px}
+  .card .ph{height:150px}
+  .card .bd{padding:18px 20px 20px;gap:8px}
+  .card .price{padding-top:12px}
+  .quote{font-size:18px}
+  .deliv .row{gap:28px;margin-top:8px}
+  .deliv .big{font-size:38px}
+  .st-item{padding:12px 14px;gap:12px}
+  .st-item .pin{width:34px;height:34px;border-radius:10px}
+  .st-item .pin svg{width:17px;height:17px}
+  .st-item b{font-size:15.5px;line-height:1.25}
+  .st-item small{font-size:13px}
+  .st-item .go{font-size:13px;padding:8px 10px}
+  .map{min-height:280px}
+  .req h2{font-size:30px}
+  .contacts{margin-top:22px}
+  .contacts a.tel{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.2.2-.5.4-.9.4l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.9 13.1 2.3 11.7c-1-.3-1-1 .2-1.5L20.6 3.3c.8-.3 1.6.2 1.3 1.3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h10l4 4v14H5zm2 6v2h10V9zm0 4v2h10v-2zm0 4v2h6v-2z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>CarService</b><span>Карсервис · Казань</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#marka">Ваша марка</a>
+      <a href="#uslugi">Услуги и цены</a>
+      <a href="#adresa">Адреса</a>
+      <a href="#zayavka">Заявка</a>
+    </nav>
+    <div class="top-phone">
+      <div class="msg">
+        <button type="button" data-msg="WhatsApp" aria-label="Написать в WhatsApp"><svg><use href="#i-wa"/></svg></button>
+        <button type="button" data-msg="Telegram" aria-label="Написать в Telegram"><svg><use href="#i-tg"/></svg></button>
+      </div>
+      <a class="tel" href="tel:+78435109889">(843) 510-98-89</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>Ремонт корейских и японских автомобилей в&nbsp;Казани</h1>
+      <p class="sub">Обслуживание, диагностика и ремонт всех систем — от перегоревшей лампочки до двигателя. Запчасти на своём складе, недостающие закажем и привезём.</p>
+      <div class="cta">
+        <a class="btn btn-amber" href="tel:+78435109889"><svg><use href="#i-phone"/></svg>Позвонить</a>
+        <a class="btn btn-ghost" href="#zayavka">Оставить заявку</a>
+      </div>
+      <a class="rating" href="#adresa" aria-label="Оценка 4,6 на Яндекс Картах, 75 отзывов">
+        <span class="ya" aria-hidden="true">Я</span>
+        <span class="num">4,6</span>
+        <span>
+          <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <small>Яндекс Карты · 75 отзывов</small>
+        </span>
+      </a>
+    </div>
+    <div class="hero-media">
+      <div class="hero-photo p1">
+        <img src="img/hero_g70.jpg" alt="Genesis G70" width="1600" height="1000" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+  <div class="brandline" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section class="pick" id="marka">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Какая у вас машина?</h2>
+      <p class="lead">Главное у нас — корейские и японские марки. Ремонтируем также Opel, Ford и Renault.</p>
+    </div>
+    <div class="chips reveal" id="brands" role="group" aria-label="Марка автомобиля"></div>
+    <div class="pick-card reveal" id="pickCard" aria-live="polite">
+      <div>
+        <h3 id="pickTitle">Hyundai</h3>
+        <p class="models" id="pickModels"></p>
+      </div>
+      <a class="btn btn-dark" href="#zayavka" id="pickBtn">Записать мою машину</a>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="uslugi">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Услуги и цены</h2>
+      <p class="lead">Стоимость ремонта назовём по телефону, когда узнаем марку и что случилось.</p>
+    </div>
+    <div class="grid">
+      <article class="card c6 reveal">
+        <div class="ph"><img src="img/engine.jpg" alt="Двигатель автомобиля" loading="lazy" width="1024" height="683"></div>
+        <div class="bd">
+          <h3>Техобслуживание и диагностика</h3>
+          <p>Оборудование для диагностики и ремонта всех систем автомобиля. Плановое ТО по регламенту вашей марки.</p>
+          <div class="price"><span>Стоимость</span><span>по телефону</span></div>
+        </div>
+      </article>
+      <article class="card c6 reveal">
+        <div class="ph"><img src="img/valves.jpg" alt="Детали двигателя" loading="lazy" width="960" height="640"></div>
+        <div class="bd">
+          <h3>Ремонт любой сложности</h3>
+          <p class="quote">От замены перегоревшей лампочки до ремонта двигателя.</p>
+          <div class="price"><span>Стоимость</span><span>после осмотра</span></div>
+        </div>
+      </article>
+      <article class="card c4 reveal">
+        <div class="ph"><img src="img/parts.jpg" alt="Запчасти" loading="lazy" width="1024" height="633"></div>
+        <div class="bd">
+          <h3>Запчасти</h3>
+          <p>Оригинальные и от других производителей. На складе — от клипс и болтов до кузовных панелей. Чего нет, закажем и привезём.</p>
+          <div class="price"><span>Есть на складе</span><span>Zekkert и другие</span></div>
+        </div>
+      </article>
+      <article class="card c4 oil reveal">
+        <div class="bd">
+          <h3>Масла в розлив</h3>
+          <p>Всегда в наличии, из бочек. Цена за 1 литр:</p>
+          <table>
+            <tr><td>Mobil Super 3000 X1 5W-40</td><td>380 ₽</td></tr>
+            <tr><td>Castrol Magnatec 5W-40</td><td>410 ₽</td></tr>
+            <tr><td>Shell Helix Ultra 5W-40</td><td>540 ₽</td></tr>
+            <tr><td>Shell Helix HX8 5W-40</td><td>400 ₽</td></tr>
+            <tr><td>Nissan 5W-40</td><td>430 ₽</td></tr>
+          </table>
+          <p class="note">Действуют скидки по картам.</p>
+        </div>
+      </article>
+      <article class="card c4 deliv reveal">
+        <div class="bd">
+          <h3>Доставка запчастей по Казани</h3>
+          <p>Привезём заказ по городу.</p>
+          <div class="row">
+            <div><span class="big">150 ₽</span><span>по городу</span></div>
+            <div><span class="big">0 ₽</span><span>при заказе от 10 000 ₽</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="st" id="adresa">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Адреса</h2>
+      <p class="lead">Нажмите на адрес — карта покажет место. «Маршрут» откроет Яндекс Карты.</p>
+    </div>
+    <div class="st-grid">
+      <div class="st-list" id="stList"></div>
+      <div class="map reveal">
+        <div class="off">Карта загрузится, когда сайт будет в интернете</div>
+        <iframe id="mapFrame" title="Карта: адрес CarService" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="req" id="zayavka">
+  <div class="wrap req-grid">
+    <div class="reveal">
+      <h2>Заявка на ремонт</h2>
+      <p class="lead" style="margin-top:18px">Оставьте марку, что случилось и телефон — перезвоним и скажем, когда приехать и сколько это будет стоить.</p>
+      <div class="contacts">
+        <a class="tel" href="tel:+78435109889">(843) 510-98-89</a>
+        <span class="more">Ещё номера: 202-39-58, 522-72-36, 293-02-85, 249-14-13, 247-88-47</span>
+        <span class="more">Почта: <a href="mailto:d2806@rambler.ru">d2806@rambler.ru</a></span>
+        <div class="msg" style="margin-top:6px">
+          <button type="button" data-msg="WhatsApp" aria-label="Написать в WhatsApp"><svg><use href="#i-wa"/></svg></button>
+          <button type="button" data-msg="Telegram" aria-label="Написать в Telegram"><svg><use href="#i-tg"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="form reveal">
+      <form id="form" novalidate>
+        <div class="f-row">
+          <div class="f">
+            <label for="fBrand">Марка</label>
+            <select id="fBrand" name="brand"></select>
+          </div>
+          <div class="f">
+            <label for="fModel">Модель и год</label>
+            <input id="fModel" name="model" placeholder="например, Solaris 2015" autocomplete="off">
+          </div>
+        </div>
+        <div class="f">
+          <span class="lbl" id="tLbl">Что случилось</span>
+          <div class="tchips" role="group" aria-labelledby="tLbl" id="trouble">
+            <button type="button" class="tchip">Плановое ТО</button>
+            <button type="button" class="tchip">Диагностика</button>
+            <button type="button" class="tchip">Не заводится</button>
+            <button type="button" class="tchip">Стук или шум</button>
+            <button type="button" class="tchip">Тормоза</button>
+            <button type="button" class="tchip">Нужна запчасть</button>
+          </div>
+        </div>
+        <div class="f">
+          <label for="fText">Опишите своими словами (по желанию)</label>
+          <textarea id="fText" name="text" placeholder="Что, когда и как проявляется"></textarea>
+        </div>
+        <div class="f-row">
+          <div class="f" id="fPhoneWrap">
+            <label for="fPhone">Телефон</label>
+            <input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+            <span class="err">Проверьте номер: нужно 10 цифр после +7</span>
+          </div>
+          <div class="f">
+            <label for="fSt">Удобный адрес</label>
+            <select id="fSt" name="station"></select>
+          </div>
+        </div>
+        <label class="agree"><input type="checkbox" id="fAgree" checked> Согласен на обработку данных для ответа на заявку</label>
+        <button class="btn btn-amber" type="submit" style="width:100%">Отправить заявку</button>
+      </form>
+      <div class="done" id="done" role="status">
+        <h3>Заявка принята</h3>
+        <p style="margin:0;color:#c4c8cf">Это демо: заявка никуда не отправлена. На настоящем сайте она придёт вам на почту или в мессенджер.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CarService · Карсервис-Казань · ремонт и запчасти для корейских и японских автомобилей</span>
+    <span>Демо нового сайта. Фото условные — на сайте будут ваши.</span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="call" href="tel:+78435109889"><svg><use href="#i-phone"/></svg>Позвонить</a>
+  <button type="button" data-msg="WhatsApp"><svg><use href="#i-wa"/></svg>Написать</button>
+  <a href="#zayavka"><svg><use href="#i-form"/></svg>Заявка</a>
+</div>
+
+<div class="wm" aria-hidden="true"></div>
+<div class="wm-tag" aria-hidden="true">Демо · не для публикации</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const BRANDS = {
+  "Hyundai":["Акцент","Гетц","Элантра","Соната","Туссан","Санта Фе","Портер","Солярис"],
+  "Kia":["Сид","Спектра","Маджентис","Рио","Соренто","Спортейдж","Церато"],
+  "Chevrolet":["Ланос","Шанс","Спарк","Авео","Лачетти","Эпика","Каптива"],
+  "Daewoo":["Нексия","Матиз","Леганза","Нубира","Сенс"],
+  "Toyota":["Королла","Камри","RAV4","Ленд Крузер"],
+  "Nissan":["Альмера","Жук","Кашкай","Мурано","Ноут","Примера","Теана","Икс-Трейл"],
+  "Mazda":[],
+  "Mitsubishi":["Лансер","Паджеро"],
+  "Honda":["CR-V","Аккорд"],
+  "Subaru":["Форестер","XV"],
+  "Suzuki":["Гранд Витара"],
+  "Lexus":[],
+  "Infiniti":[],
+  "Opel":["Астра","Корса","Антара"],
+  "Ford":[],
+  "Renault":["Дастер","Логан","Сандеро"]
+};
+const STATIONS = [
+  {name:"Мамадышский тракт, 4", area:"Советский район", q:"Казань, Мамадышский тракт, 4"},
+  {name:"ул. Адоратского", area:"Ново-Савиновский район", q:"Казань, улица Адоратского"},
+  {name:"ул. Татарстан, 7", area:"Вахитовский район", q:"Казань, улица Татарстан, 7"},
+  {name:"Сибирский тракт", area:"Советский район", q:"Казань, Сибирский тракт"},
+  {name:"ул. Гвардейская", area:"Советский район", q:"Казань, Гвардейская улица"}
+];
+const $ = s => document.querySelector(s);
+const names = Object.keys(BRANDS);
+
+// бегущая строка марок
+const tr = $("#track");
+const line = names.map(n => `<span>${n}</span>`).join("");
+tr.innerHTML = line + line;
+
+// подбор марки
+const chips = $("#brands"), fBrand = $("#fBrand");
+fBrand.innerHTML = names.map(n=>`<option>${n}</option>`).join("") + "<option>Другая марка</option>";
+names.forEach((n,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=n;b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>pick(n);chips.appendChild(b);
+});
+function pick(n){
+  chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.textContent===n));
+  $("#pickTitle").textContent = n;
+  const m = BRANDS[n];
+  $("#pickModels").innerHTML = m.length ? "Чиним, например: <b>"+m.join(", ")+"</b> и другие модели." : "Обслуживаем и ремонтируем все модели "+n+".";
+  $("#pickBtn").textContent = "Записать мой "+n;
+  fBrand.value = n;
+}
+pick("Hyundai");
+
+// адреса и карта
+const list = $("#stList"), frame = $("#mapFrame"), fSt = $("#fSt");
+fSt.innerHTML = STATIONS.map(s=>`<option>${s.name}</option>`).join("");
+STATIONS.forEach((s,i)=>{
+  const route = "https://yandex.ru/maps/?rtext=~"+encodeURIComponent(s.q)+"&rtt=auto";
+  const el=document.createElement("div");
+  el.innerHTML=`<button type="button" class="st-item" aria-pressed="${i===0}"><span class="pin"><svg><use href="#i-pin"/></svg></span><span><b>${s.name}</b><small>${s.area}</small></span><a class="go" href="${route}" target="_blank" rel="noopener">Маршрут</a></button>`;
+  const btn=el.firstElementChild;
+  btn.onclick=e=>{ if(e.target.closest(".go")) return; show(i); };
+  list.appendChild(btn);
+});
+function show(i){
+  list.querySelectorAll(".st-item").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+  frame.src = "https://yandex.ru/map-widget/v1/?text="+encodeURIComponent(STATIONS[i].q)+"&z=15";
+  fSt.selectedIndex = i;
+}
+show(0);
+
+// мессенджеры (в демо номер не подключён)
+const toast=$("#toast");let tt;
+function say(t){toast.textContent=t;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),3200);}
+document.querySelectorAll("[data-msg]").forEach(b=>b.onclick=()=>say("Демо: здесь откроется ваш "+b.dataset.msg+" — подключим к вашему номеру."));
+
+// причины
+document.querySelectorAll(".tchip").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+
+// телефон: маска
+const ph=$("#fPhone");
+ph.addEventListener("input",()=>{
+  let d=ph.value.replace(/\D/g,"");if(d[0]==="8"||d[0]==="7")d=d.slice(1);d=d.slice(0,10);
+  let r="+7";if(d.length)r+=" ("+d.slice(0,3);if(d.length>=3)r+=") "+d.slice(3,6);if(d.length>=6)r+="-"+d.slice(6,8);if(d.length>=8)r+="-"+d.slice(8,10);
+  ph.value=d.length?r:"";$("#fPhoneWrap").classList.remove("bad");
+});
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const digits=ph.value.replace(/\D/g,"");
+  if(digits.length!==11){$("#fPhoneWrap").classList.add("bad");ph.focus();return;}
+  if(!$("#fAgree").checked){say("Отметьте согласие на обработку данных");return;}
+  $("#form").style.display="none";$("#done").style.display="block";
+});
+
+// появление блоков
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
