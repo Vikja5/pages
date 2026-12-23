@@ -102,12 +102,24 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 0}input{display
 .xsv a span small{display:block;font-weight:500;font-size:13.5px;line-height:1.4;color:var(--mute);margin-top:5px}.xmore{margin-top:34px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 @media(max-width:900px){.xsv a{flex-basis:calc(50% - 14px)}}@media(max-width:560px){.xsv a{flex-basis:100%}}
 .xn b.nw1{white-space:nowrap;font-size:clamp(22px,2.4vw,36px)}
-.abt{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}.abt.nop{grid-template-columns:1fr;max-width:860px}
+.abt{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}.abt.nop{grid-template-columns:1fr;max-width:860px}
 .abt p{font-size:19px;line-height:1.65;margin:0 0 16px;opacity:.9}.abt .abp{display:grid;gap:14px}.abt .abp img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:28px}
 .abf{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.abf span{border:1px solid rgba(128,128,128,.4);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
 @media(max-width:980px){.abt{grid-template-columns:1fr;gap:30px}}
 @media(max-width:900px){.xgrid,.xgrid.haspay,.xgrid.xc3,.xgrid.xc5,.xgrid.xc6{grid-template-columns:1fr 1fr}.xgrid.xc5>:first-child,.xgrid.xc7>:first-child,.xgrid.xc3>:last-child{grid-column:1/-1}.xpay{grid-column:1/-1;grid-row:auto!important;min-height:0}.xtg{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.xgrid,.xgrid.haspay,.xgrid.xc3,.xgrid.xc5,.xgrid.xc6,.xtg{grid-template-columns:1fr}.xn{min-height:0}.xpay{padding:26px}}
+
+.smg{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:stretch}.smt{display:flex;flex-direction:column;gap:10px}
+.smb{flex:1;text-align:left;font:inherit;font-weight:700;font-size:19px;line-height:1.25;padding:16px 22px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.smb:hover{border-color:var(--acc)}.smb.on{background:var(--ink);color:#fff;border-color:var(--ink)}.smb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.smp{position:relative;border-radius:28px;overflow:hidden;min-height:460px;height:100%;color:#fff;display:flex;align-items:flex-end;background:var(--ink)}.smp[hidden]{display:none}
+.smp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.smp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,22,.05) 25%,rgba(11,15,22,.92) 82%)}
+.smp>div{position:relative;z-index:1;padding:32px}.smp small{font-size:14px;font-weight:700;color:#ffb08a}.smp b{display:block;font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 10px}.smp p{margin:0 0 20px;font-size:17px;line-height:1.5;color:#e3e7ee;max-width:480px}
+.abt.kor p{font-size:24px;line-height:1.5}.abt.kor .abp img{aspect-ratio:16/9}@media(max-width:760px){.abt.kor p{font-size:19px}}.tg .sc.ph{padding:0;overflow:hidden}.tg .sc.ph img{width:100%;aspect-ratio:16/8;object-fit:cover}.tg .sc.ph>div{padding:20px 26px 24px}
+.modal{overflow-y:auto}.mbox{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}@media(max-height:760px){.modal{padding:12px}.mbox{padding:20px 22px}.mbox label{margin-top:10px}.mbox input{padding:10px 14px}.mbox .full{margin-top:12px;padding-top:13px;padding-bottom:13px}}
+.fsel{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:var(--paper);font-weight:700;font-size:15px}.days{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.days button{flex:1;font:inherit;font-weight:700;font-size:15px;padding:12px 10px;border-radius:12px;border:1px solid #d4d8de;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}.days button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:900px){.smg{grid-template-columns:1fr}.smt{flex-direction:row;flex-wrap:wrap}.smb{flex:0 1 auto;font-size:16px;padding:12px 16px}.smp{min-height:420px}.smp>div{padding:24px}}
 </style></head><body class="has-xsub">
 <div class="wm" aria-hidden="true">Прототип главной страницы</div>
 <header class="top" id="top"><div class="w bar"><a class="logo" href="#">Кордиант</a>
@@ -132,7 +144,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 0}input{display
 <div><span class="tag">Как мы работаем</span><h2>Четыре шага —<br>и машина готова</h2><details open><summary><b>01</b>Заявка или звонок<i>+</i></summary><p>Оставьте заявку на сайте или позвоните — договоримся о времени.</p></details><details><summary><b>02</b>Диагностика<i>+</i></summary><p>Осматриваем автомобиль и находим причину.</p></details><details><summary><b>03</b>Согласуем работы и цену<i>+</i></summary><p>Объясняем, что нужно сделать, и называем стоимость до начала работ.</p></details><details><summary><b>04</b>Ремонт и выдача авто<i>+</i></summary><p>Выполняем работы и отдаём автомобиль.</p></details>
 <a class="btn hot" href="#" data-open="form" style="margin-top:30px">Записаться <i>→</i></a></div></div></section>
 <section class="sec l" id="raboty"><div class="w"><span class="tag">Наши работы</span><h2>Так выглядит<br>работа у нас</h2>
-<div class="gal"><div class="big"><img id="bigimg" src="img/w/0_0.jpg" alt=""></div><div class="ths"><button class="th on" data-src="img/w/0_0.jpg"><img src="img/w/0_0.jpg" alt="" loading="lazy"></button><button class="th" data-src="img/w/1_0.jpg"><img src="img/w/1_0.jpg" alt="" loading="lazy"></button></div></div></div></section>
+<div class="gal"><div class="big"><img id="bigimg" src="img/w/0_0.jpg" alt=""></div><div class="ths"><button class="th on" data-src="img/w/0_0.jpg"><img src="img/w/0_0.jpg" alt=""></button><button class="th" data-src="img/w/1_0.jpg"><img src="img/w/1_0.jpg" alt=""></button></div></div></div></section>
 <section class="sec d" id="kontakty"><div class="w"><div class="giant rv">Приезжайте</div>
 <div class="ct"><div><p>Новочебоксарск, Силикатная улица, 17</p><p class="mute">Ежедневно 7:00–19:00</p><div class="ph"><a href="tel:+78352228722">8 (8352) 22-87-22</a><small></small></div>
 <div class="cta" style="margin-top:28px"><a class="btn hot" href="#" data-open="form">Записаться <i>→</i></a><a class="btn gh rt" href="https://yandex.ru/maps/?rtext=~56.123256%2C47.508308&rtt=auto" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a></div></div>
@@ -141,7 +153,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 0}input{display
 <div class="mbar"><a href="tel:+78352228722">Позвонить</a><a href="#kontakty">Как добраться</a><a href="#" data-open="form" class="hot">Заявка</a></div>
 <div class="modal" id="modal" hidden><div class="mbox"><button class="x" data-close>&times;</button>
 <h3>Заявка</h3><p class="mute">Перезвоним и ответим на вопросы.</p>
-<form id="form" novalidate><label>Имя<input name="n" autocomplete="name"></label>
+<form id="form" novalidate><p class="fsel" id="fsel" hidden></p><input type="hidden" name="u"><input type="hidden" name="d"><label>Когда удобно</label><div class="days"><button type="button">Сегодня</button><button type="button">Завтра</button><button type="button">На неделе</button></div><label>Имя<input name="n" autocomplete="name"></label>
 <label>Телефон*<input name="p" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__"></label>
 <label>Автомобиль или вопрос<input name="c"></label><p class="err" id="ferr" hidden>Укажите телефон — так мы сможем перезвонить.</p>
 <button class="btn hot full">Отправить заявку</button><p class="ok" id="fok" hidden>Заявка принята (демо: на самом сайте она придёт вам на почту или в Telegram).</p></form></div></div>
@@ -163,4 +175,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){modal.hidden=true;$
 form.onsubmit=e=>{e.preventDefault();if(form.p.value.replace(/\D/g,"").length<10){$("#ferr").hidden=false;return}$("#ferr").hidden=true;$("#fok").hidden=false};
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+document.querySelectorAll(".smb").forEach(b=>b.onclick=()=>{document.querySelectorAll(".smb").forEach(x=>{const o=x===b;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});document.querySelectorAll(".smp").forEach(p=>p.hidden=p.dataset.smp!==b.dataset.sm)});
+document.querySelectorAll(".days button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".days button").forEach(x=>x.classList.toggle("on",x===b));form.d.value=b.textContent});
+document.addEventListener("click",ev=>{const o=ev.target.closest("[data-open]");if(!o)return;const u=o.dataset.usl||(o.matches(".sc,.xsv a")?(o.querySelector("h3,span")||{}).textContent:"")||"";const f=$("#fsel");f.hidden=!u;f.textContent=u?"Вы выбрали: "+u:"";form.u.value=u;form.d.value="";document.querySelectorAll(".days button").forEach(x=>x.classList.remove("on"))});
+
 </script></body></html>
