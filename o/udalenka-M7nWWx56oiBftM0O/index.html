@@ -382,7 +382,7 @@ function build(r){
   if(r.url)h.appendChild(link('',r.title,r));else h.textContent=r.title;
   c.appendChild(h);
   if(r.company)c.appendChild(el('div','firm',r.company));
-  var where=[r.place,r.exp?(/^\d/.test(r.exp)?'опыт ':'')+r.exp:''].filter(Boolean).join(', ');
+  var where=[r.place,r.exp?(/опыт/i.test(r.exp)?r.exp:'опыт '+r.exp.charAt(0).toLowerCase()+r.exp.slice(1)):''].filter(Boolean).join(', ');
   if(where)c.appendChild(el('div','meta',where));
   var d=human(r.date);
   c.appendChild(el('div','meta','№ '+r.no+(d?', от '+d:'')));
